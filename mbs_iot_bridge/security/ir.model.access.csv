@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mbs_iot_bridge_device,mbs_iot_bridge_device_access,model_mbs_iot_bridge_device,,1,0,0,0
+access_mbs_iot_bridge_device_admin,mbs_iot_bridge_device_admin,model_mbs_iot_bridge_device,mbs_iot_bridge.group_iot_admin,1,1,1,1
+access_mbs_iot_bridge_logs,mbs_iot_bridge_logs access,model_mbs_iot_bridge_logs,,1,1,1,1

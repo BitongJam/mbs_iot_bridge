@@ -1,0 +1,114 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="oe_slogan">IoT Bridge API Documentation</h2>
+    <p>
+      The <strong>IoT Bridge</strong> module provides REST-style endpoints to interact with
+      connected hardware devices such as printers, LEDs, and scales. These APIs allow
+      external systems or microcontrollers to send and receive data directly from Odoo.
+    </p>
+
+    <hr/>
+
+    <h3>1️⃣ Print Service API</h3>
+    <p><strong>Endpoint:</strong> <code>/iot/print-service</code></p>
+    <p><strong>Method:</strong> <code>POST</code> (JSON-RPC)</p>
+    <p><strong>Content-Type:</strong> <code>application/json</code></p>
+
+    <h4>Request Body</h4>
+    <pre>{
+  "jsonrpc": "2.0",
+  "method": "call",
+  "params": {
+    "printer_id": "printer_001",
+    "print_label": "^XA^FO50,50^ADN,36,20^FDHello^FS^XZ"
+  },
+  "id": 1
+}</pre>
+
+    <h4>Success Response</h4>
+    <pre>{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "status": "success",
+    "printer_id": "printer_001"
+  }
+}</pre>
+
+    <h4>Error Responses</h4>
+    <pre>{
+  "status": "error",
+  "error": "Missing 'printer_id'"
+}
+{
+  "status": "error",
+  "error": "Printer 'printer_001' not Registered"
+}</pre>
+
+    <hr/>
+
+    <h3>2️⃣ LED Service API</h3>
+    <p><strong>Endpoint:</strong> <code>/iot/led-service</code></p>
+    <p><strong>Method:</strong> <code>POST</code> (JSON)</p>
+    <p><strong>Headers:</strong> <code>X-Token: &lt;device_token&gt;</code></p>
+
+    <h4>Request Body</h4>
+    <pre>{
+  "device_id": "led_001",
+  "command": "Qk1TX0xFRA=="  // Base64-encoded command
+}</pre>
+
+    <h4>Success Response</h4>
+    <pre>{
+  "status": "success",
+  "device_id": "led_001"
+}</pre>
+
+    <h4>Error Responses</h4>
+    <pre>{
+  "status": "error",
+  "error": "Invalid Token"
+}
+{
+  "status": "error",
+  "error": "Device 'led_001' not Registered"
+}</pre>
+
+    <p>
+      The LED API sends a command to an Arduino or similar microcontroller.
+      The command must be base64-encoded, and a valid <code>X-Token</code>
+      matching the device’s stored token is required.
+    </p>
+
+    <hr/>
+
+    <h3>3️⃣ Scale Read API</h3>
+    <p><strong>Endpoint:</strong> <code>/iot/read-scale/&lt;scale_id&gt;</code></p>
+    <p><strong>Method:</strong> <code>GET</code></p>
+    <p><strong>Auth:</strong> None (public endpoint)</p>
+
+    <h4>Example Request</h4>
+    <pre>GET /iot/read-scale/scale_001</pre>
+
+    <h4>Success Response</h4>
+    <pre>{
+  "status": "success",
+  "message": "scale_001 Scale found and ready"
+}</pre>
+
+    <h4>Error Response</h4>
+    <pre>{
+  "status": "error",
+  "error": "Scale Device 'scale_001' not Registered"
+}</pre>
+
+    <hr/>
+
+    <h3>🧩 Notes</h3>
+    <ul>
+      <li>All devices must be registered in <code>mbs.iot.bridge.device</code> before use.</li>
+      <li>Timeout and IP/Port configurations are handled through the device’s configuration form in Odoo.</li>
+    </ul>
+
+  </div>
+</section>
